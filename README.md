@@ -25,6 +25,12 @@ Then open [http://localhost:3000](http://localhost:3000). The app uses Node's bu
 
 Set the `PORT` environment variable to use a different port.
 
+## Deploy on Render
+
+This repository includes a Render Blueprint in [`render.yaml`](render.yaml). In Render, choose **New → Blueprint**, connect this repository, and deploy the `panko-roadways` web service. The Blueprint uses `npm install`, `npm start`, and `/api/health` for its health check.
+
+The included Blueprint uses Render's free web service for a public demo. Free services can spin down after 15 minutes without traffic, and their local files are ephemeral, so bookings saved in `data/bookings.json` will not persist across restarts or spin-downs. Do not use this deployment for real passenger bookings or payments.
+
 ## How it is built
 
 | Part | Implementation |
