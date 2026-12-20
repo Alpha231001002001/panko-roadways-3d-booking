@@ -2,6 +2,8 @@
 
 Panko Roadways is a responsive intercity coach booking experience with an interactive 3D-style coach showroom, route and date search, seat selection, fare breakdown, and printable booking confirmation. The full-stack project was created by **Dipanko Misra**.
 
+**Live demo:** [panko-roadways.onrender.com](https://panko-roadways.onrender.com)
+
 > This is a commercial-style demonstration project. Bookings are stored locally for demonstration, and the payment option does not process a real payment.
 
 ## Features
@@ -30,6 +32,8 @@ Set the `PORT` environment variable to use a different port.
 This repository includes a Render Blueprint in [`render.yaml`](render.yaml). In Render, choose **New → Blueprint**, connect this repository, and deploy the `panko-roadways` web service. The Blueprint uses `npm install`, `npm start`, and `/api/health` for its health check.
 
 The included Blueprint uses Render's free web service for a public demo. Free services can spin down after 15 minutes without traffic, and their local files are ephemeral, so bookings saved in `data/bookings.json` will not persist across restarts or spin-downs. Do not use this deployment for real passenger bookings or payments.
+
+When deploying through a public repository URL, Render does not automatically deploy future commits. Connect the repository through Render's GitHub integration if you want automatic deploys.
 
 ## How it is built
 
