@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 15361)
-Total output lines: 652
-
 :root {
   color-scheme: dark;
   --ink: #f0f0e8;
@@ -216,7 +213,123 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .date-chip.active { border-color: rgba(137,221,200,.56); color: #08231f; background: var(--mint); }
 .date-chip.active strong { color: #08231f; }
 .trip-summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1180px; margin: 0 auto 15px; padding: 17px 20px; border: 1px solid rgba(206,226,212,.13); border-radius: 5px; background: linear-gradient(100deg,rgba(20,56,58,.7),rgba(13,37,42,.7)); }
-.trip-summary-route { dis…3361 tokens truncated…8a99c; background: rgba(6,21,25,.4); cursor: pointer; }
+.trip-summary-route { display: flex; align-items: center; gap: 14px; }
+.trip-code { display: flex; flex-direction: column; gap: 3px; }
+.trip-code strong { font-size: 16px; font-weight: 500; letter-spacing: -.03em; }
+.trip-code small { color: #82938c; font-family: var(--mono); font-size: 7px; }
+.trip-summary-arrow { color: var(--mint); font-family: var(--serif); font-size: 17px; }
+.trip-summary-meta { display: flex; align-items: center; gap: 28px; }
+.trip-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.trip-meta-item small { color: #778982; font-family: var(--mono); font-size: 7px; letter-spacing: .08em; }
+.trip-meta-item strong { color: #c9d7cd; font-size: 10px; font-weight: 500; }
+.ride-options { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; max-width: 1180px; margin: 0 auto; }
+.ride-loading, .booking-error { grid-column: 1 / -1; margin: 0; padding: 22px; border: 1px solid rgba(206,226,212,.13); border-radius: 4px; color: #9ab5a8; background: rgba(16,43,49,.55); font-size: 11px; }
+.booking-error { color: #e2b39b; }
+.ride-card { --ride-accent: #74dcca; position: relative; display: flex; flex-direction: column; min-height: 225px; padding: 17px 15px 14px; border: 1px solid rgba(210,229,214,.14); border-radius: 5px; background: linear-gradient(147deg,color-mix(in srgb,var(--ride-accent) 9%,#10292f),#0e2228 72%); transition: border-color .22s ease,transform .22s ease; }
+.ride-card:hover { border-color: color-mix(in srgb,var(--ride-accent) 55%,transparent); transform: translateY(-3px); }
+.ride-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--ride-accent); font-family: var(--mono); font-size: 7px; letter-spacing: .07em; }
+.ride-rating { display: flex; align-items: center; gap: 4px; color: #d7c297; }
+.ride-card h3 { margin: 18px 0 3px; font-size: 17px; font-weight: 500; letter-spacing: -.04em; }
+.ride-card > p { margin: 0; color: #90a098; font-family: var(--serif); font-size: 10px; font-style: italic; }
+.ride-card-meta { display: flex; flex-direction: column; gap: 7px; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(210,229,214,.1); color: #85948d; font-size: 8px; }
+.ride-card-meta span { display: flex; align-items: center; gap: 6px; }
+.ride-card-meta i { color: var(--ride-accent); font-style: normal; }
+.ride-card-bottom { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 13px; }
+.ride-price { display: flex; flex-direction: column; gap: 2px; }
+.ride-price small { color: #74867f; font-family: var(--mono); font-size: 7px; }
+.ride-price strong { color: #edf0e8; font-size: 15px; font-weight: 500; }
+.ride-price strong small { font-family: var(--sans); font-size: 8px; }
+.ride-choose { display: inline-flex; align-items: center; gap: 5px; padding: 7px 9px; border: 1px solid rgba(137,221,200,.31); border-radius: 3px; color: var(--mint); background: rgba(77,169,142,.09); cursor: pointer; font-size: 8px; transition: background .2s ease; }
+.ride-choose:hover { background: rgba(77,169,142,.2); }
+
+.seats-section, .checkout-section, .ticket-section { padding-top: 65px; }
+.seats-section .booking-progress, .checkout-section .booking-progress, .ticket-section .booking-progress { margin-bottom: 48px; }
+.seat-heading { margin-bottom: 30px; }
+.seat-heading h2 { font-size: clamp(40px,4vw,54px); }
+.text-button { padding: 8px 0; border: 0; color: #97aaa1; background: transparent; cursor: pointer; font-size: 10px; transition: color .2s ease; }
+.text-button:hover { color: var(--mint); }
+.seat-layout { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(280px,.55fr); gap: 17px; max-width: 1120px; margin: 0 auto; }
+.coach-interior-card, .seat-summary-card, .checkout-summary { border: 1px solid rgba(202,225,208,.13); border-radius: 5px; background: linear-gradient(140deg,#102b31,#0c2026); }
+.coach-interior-card { padding: 17px 19px 16px; }
+.interior-topline { display: flex; align-items: center; justify-content: space-between; color: #aabcb1; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.interior-view-label { display: flex; align-items: center; gap: 7px; color: #78928a; font-size: 7px; }
+.view-dot { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 7px rgba(137,221,200,.5); }
+.deck-switch { display: flex; gap: 5px; width: fit-content; margin: 17px auto 0; padding: 3px; border: 1px solid rgba(203,224,210,.12); border-radius: 30px; background: rgba(4,21,26,.42); }
+.deck-tab { padding: 7px 13px; border: 0; border-radius: 20px; color: #84938d; background: transparent; cursor: pointer; font-size: 8px; }
+.deck-tab.active { color: #08231f; background: var(--mint); }
+.seat-map-frame { max-width: 520px; margin: 18px auto 0; padding: 14px clamp(13px,4vw,45px) 13px; border: 1px solid rgba(186,218,199,.15); border-radius: 43% 43% 6px 6px / 24px 24px 6px 6px; background: linear-gradient(180deg,rgba(30,68,69,.45),rgba(7,25,30,.35)); }
+.seat-map-legend { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 0 0 16px; color: #8b9e95; font-size: 8px; }
+.seat-map-legend span { display: flex; align-items: center; gap: 6px; }
+.seat-map-legend i { display: block; width: 9px; height: 9px; border: 1px solid rgba(200,224,206,.25); border-radius: 3px; }
+.seat-map-legend .legend-free { border-color: rgba(137,221,200,.6); background: rgba(74,174,150,.24); }
+.seat-map-legend .legend-booked { border-color: rgba(201,142,117,.3); background: rgba(156,86,62,.35); }
+.seat-map-legend .legend-selected { border-color: var(--amber); background: var(--amber); }
+.seat-map { display: flex; flex-direction: column; gap: 8px; max-width: 322px; margin: 0 auto; }
+.seat-row { display: grid; grid-template-columns: 1fr 20px 1fr; align-items: center; gap: 7px; }
+.seat-group { display: flex; justify-content: center; gap: 7px; }
+.seat-aisle { display: grid; place-items: center; color: rgba(181,204,189,.3); font-family: var(--mono); font-size: 6px; writing-mode: vertical-rl; }
+.seat-button { position: relative; display: flex; flex: 1; align-items: center; justify-content: center; max-width: 55px; height: 36px; border: 1px solid rgba(137,221,200,.43); border-radius: 5px 5px 7px 7px; color: #b7ddd0; background: linear-gradient(150deg,rgba(43,121,102,.36),rgba(21,68,63,.62)); cursor: pointer; font-family: var(--mono); font-size: 8px; transition: transform .15s ease,border-color .15s ease,background .15s ease,color .15s ease; }
+.seat-button::before { position: absolute; top: 2px; right: 3px; left: 3px; height: 5px; border: 1px solid rgba(186,226,207,.14); border-radius: 3px; content: ""; }
+.seat-button:hover:not(:disabled) { border-color: var(--mint); color: #08231f; background: var(--mint); transform: translateY(-2px); }
+.seat-button.is-booked { border-color: rgba(186,131,108,.2); color: #71564d; background: rgba(116,71,57,.22); cursor: not-allowed; }
+.seat-button.is-selected { border-color: var(--amber); color: #1b2019; background: var(--amber); box-shadow: 0 0 15px rgba(231,180,124,.19); }
+.seat-button.is-selected::before { border-color: rgba(24,35,29,.25); }
+.seat-button.window-seat::after { position: absolute; top: 50%; right: -4px; width: 2px; height: 10px; border-radius: 2px; background: rgba(137,221,200,.65); content: ""; transform: translateY(-50%); }
+.driver-end { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 17px; color: rgba(166,194,177,.49); font-family: var(--mono); font-size: 7px; letter-spacing: .1em; }
+.driver-end span { width: 11px; height: 6px; border: 1px solid rgba(166,194,177,.34); border-radius: 7px 7px 1px 1px; }
+.interior-note { display: flex; align-items: start; gap: 10px; max-width: 520px; margin: 15px auto 0; padding: 11px 13px; border-left: 1px solid var(--coach-accent); background: rgba(5,22,27,.45); color: #a0afa5; font-size: 9px; line-height: 1.6; }
+.note-star { color: var(--coach-accent); font-size: 14px; }
+.interior-note small { display: block; color: #6e8178; font-size: 8px; }
+.seat-summary-card { align-self: start; padding: 17px 17px 14px; }
+.summary-card-top, .checkout-summary-top { display: flex; align-items: center; justify-content: space-between; color: #98aea2; font-family: var(--mono); font-size: 8px; letter-spacing: .08em; }
+.summary-live { display: flex; align-items: center; gap: 5px; color: #7fa397; font-size: 6px; }
+.summary-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--mint); }
+.seat-trip-info { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; padding-bottom: 15px; border-bottom: 1px solid rgba(205,225,210,.12); }
+.seat-route-line { display: flex; align-items: center; gap: 9px; }
+.seat-route-line strong { font-size: 15px; font-weight: 500; letter-spacing: -.03em; }
+.seat-route-line span { color: var(--mint); font-family: var(--serif); font-size: 13px; }
+.seat-info-sub { color: #809188; font-size: 8px; }
+.selected-seat-block { padding: 15px 0 12px; border-bottom: 1px solid rgba(205,225,210,.12); }
+.selected-seat-title { display: flex; align-items: center; justify-content: space-between; color: #d0dbd1; font-size: 10px; }
+.selected-seat-title span { color: #7c9085; font-family: var(--mono); font-size: 7px; }
+.selected-seat-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 31px; margin-top: 10px; }
+.selected-seat-list .empty-seats { align-self: center; margin: 0; color: #6d8077; font-size: 8px; }
+.selected-seat-chip { display: flex; align-items: center; gap: 6px; padding: 6px 7px 6px 9px; border: 1px solid rgba(231,180,124,.4); border-radius: 3px; color: #e7c696; background: rgba(128,81,46,.12); font-family: var(--mono); font-size: 7px; }
+.selected-seat-chip button { padding: 0; border: 0; color: #98734f; background: transparent; cursor: pointer; font-size: 11px; }
+.seat-price-row { display: flex; justify-content: space-between; gap: 9px; margin: 14px 0; color: #80928a; font-size: 8px; }
+.seat-price-row strong { color: #d8e3d8; font-weight: 500; }
+.seat-price-row > span:last-child { color: var(--mint); }
+.full-width { width: 100%; }
+.secure-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 0; color: #71837a; font-size: 7px; }
+.secure-note span { color: var(--mint); font-size: 12px; }
+
+.checkout-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(280px,.6fr); gap: 20px; max-width: 1120px; margin: 0 auto; align-items: start; }
+.checkout-form { padding: 20px 22px; border: 1px solid rgba(205,225,211,.13); border-radius: 5px; background: linear-gradient(142deg,#10282e,#0e2228); }
+.form-section-title { display: flex; align-items: start; gap: 12px; margin: 23px 0 13px; }
+.form-section-title:first-child { margin-top: 3px; }
+.form-section-title > span { display: grid; flex: 0 0 auto; place-items: center; width: 25px; height: 25px; border: 1px solid rgba(137,221,200,.34); border-radius: 50%; color: var(--mint); font-family: var(--mono); font-size: 7px; }
+.form-section-title h3 { margin: 0; color: #dfe7dc; font-size: 12px; font-weight: 500; }
+.form-section-title p { margin: 4px 0 0; color: #7f9188; font-size: 8px; }
+.passenger-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.input-label { display: flex; flex-direction: column; gap: 7px; min-width: 0; color: #9caf9f; font-size: 8px; }
+.input-label input, .input-label select { width: 100%; min-height: 40px; padding: 0 11px; border: 1px solid rgba(197,219,201,.16); border-radius: 3px; color: #e0e8df; background: rgba(5,20,25,.49); font-size: 10px; }
+.input-label input::placeholder { color: #62766d; }
+.input-label select { appearance: none; }
+.contact-fields, .stop-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+.addon-list { border: 1px solid rgba(195,221,201,.12); border-radius: 4px; overflow: hidden; }
+.addon-option { display: flex; align-items: center; gap: 11px; min-height: 55px; padding: 9px 12px; border-bottom: 1px solid rgba(195,221,201,.1); cursor: pointer; }
+.addon-option:last-child { border-bottom: 0; }
+.addon-option > input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.custom-check { position: relative; display: block; flex: 0 0 auto; width: 15px; height: 15px; border: 1px solid rgba(192,219,198,.31); border-radius: 3px; }
+.addon-option input:checked + .custom-check { border-color: var(--mint); background: var(--mint); }
+.addon-option input:checked + .custom-check::after { position: absolute; top: 1px; left: 4px; width: 5px; height: 8px; border-right: 1px solid #08231f; border-bottom: 1px solid #08231f; content: ""; transform: rotate(38deg); }
+.addon-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.addon-copy strong { color: #cbd8cc; font-size: 9px; font-weight: 500; }
+.addon-copy small { color: #75877d; font-size: 7px; }
+.addon-option > b { color: #d7c292; font-family: var(--mono); font-size: 8px; font-weight: 400; white-space: nowrap; }
+.addon-option > b small { color: #718279; font-family: var(--sans); font-size: 7px; }
+.payment-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+.payment-choice { position: relative; display: grid; grid-template-columns: 20px 1fr; grid-template-rows: 17px 13px; align-content: center; column-gap: 7px; min-height: 52px; padding: 8px 9px; border: 1px solid rgba(195,221,201,.14); border-radius: 4px; color: #98a99c; background: rgba(6,21,25,.4); cursor: pointer; }
 .payment-choice input { position: absolute; opacity: 0; }
 .payment-choice.selected { border-color: rgba(137,221,200,.56); background: rgba(75,166,141,.1); }
 .payment-glyph { grid-row: span 2; align-self: center; color: var(--mint); font-size: 14px; }
@@ -526,6 +639,133 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* Readable surfaces and controls */
+:root {
+  --ink: #f3f7fa;
+  --muted: #c0cfdb;
+  --quiet: #a9bdcc;
+  --deep: #0b1422;
+  --deep-2: #101e2e;
+  --panel: #17283a;
+  --line: #40566a;
+  --mint: #78e4d1;
+  --mint-deep: #51bda9;
+  --amber: #ffc47d;
+}
+.site-header { background: #101c2d; border-color: #34485c; }
+.hero { background: radial-gradient(ellipse at 80% 24%, #1a3547 0%, transparent 42%), linear-gradient(180deg,#0b1422,#101e2e); }
+.showroom-scene { background: radial-gradient(ellipse at 55% 38%, #31576a, transparent 40%), linear-gradient(180deg,#173348 0%,#142b3b 60%,#21313b 100%); border-color: #526b7e; }
+.scene-road { background: linear-gradient(180deg,#263b42,#172931 70%,#10212a); }
+.scene-badge, .scene-fare { background: #102333; border: 1px solid #526b7e; }
+.scene-fare { top: 17px; right: 17px; padding: 8px 10px; border-radius: 5px; }
+.scene-arrow { background: #102333; border-color: #668195; color: #f3f7fa; }
+.trust-strip, .fleet-section, .booking-section, .seats-section, .checkout-section, .ticket-section { background: #101e2e; }
+.route-section, .story-band { background: linear-gradient(145deg,#162b3d,#101e2e); }
+.site-footer { background: #0b1422; }
+.search-card, .trip-summary, .coach-interior-card, .seat-summary-card, .checkout-summary, .checkout-form,
+.lookup-dialog { background: #17283a; border-color: #40566a; }
+.fleet-card, .ride-card, .route-card { background: #17283a; border-color: #40566a; }
+.fleet-card-visual { background: radial-gradient(ellipse at 57% 51%,color-mix(in srgb,var(--card-accent) 25%,transparent),transparent 52%),#20384a; }
+.fleet-card-visual::before { background: linear-gradient(180deg,#304856,#192c39); }
+.route-card:hover, .ride-card:hover, .fleet-card:hover { background-color: #20364a; border-color: #78e4d1; }
+.fleet-note, .seat-map-frame, .interior-note, .deck-switch, .payment-choice, .checkout-assurance { background: #122233; border-color: #40566a; }
+.date-chip { background: #17283a; border-color: #526b7e; color: #c0cfdb; }
+.date-chip.active, .deck-tab.active, .button-primary, .seat-button:hover:not(:disabled) { color: #09251f; background: var(--mint); border-color: var(--mint); }
+.button-secondary, .input-label input, .input-label select { background: #101e2e; border-color: #526b7e; color: var(--ink); }
+.button-secondary:hover { background: #20364a; border-color: var(--mint); }
+.search-field select, .search-field input { color: var(--ink); }
+.search-field select option, .input-label select option { color: var(--ink); background: #17283a; }
+.input-label input::placeholder { color: #a9bdcc; }
+.search-field input::-webkit-calendar-picker-indicator { opacity: 1; filter: none; }
+.search-field:focus-within { outline: 2px solid var(--mint); outline-offset: 1px; border-radius: 4px; }
+.payment-choice.selected, .ride-choose, .confirmation-banner { background: #183c40; border-color: #5dbdac; }
+.seat-button { color: #dcfff6; background: #214a49; border-color: #66b9a9; }
+.seat-button.is-booked { color: #f1c5bb; background: #573b3b; border-color: #b2756a; }
+.seat-button.is-selected { color: #26180b; background: var(--amber); border-color: var(--amber); }
+.seat-button.is-selected:hover:not(:disabled) { color: #26180b; background: var(--amber); border-color: var(--amber); }
+.seat-map-legend .legend-free { background: #214a49; border-color: #66b9a9; }
+.seat-map-legend .legend-booked { background: #573b3b; border-color: #b2756a; }
+.selected-seat-chip, .demo-payment-note { color: #ffe0ae; background: #3a3025; border-color: #9d774e; }
+.demo-payment-note p, .demo-payment-note strong, .selected-seat-chip button { color: #ffe0ae; }
+.booking-error { color: #ffd0c4; background: #392629; border-color: #a86b60; }
+.ride-loading { background: #17283a; color: var(--muted); }
+.toast { background: #20364a; color: var(--ink); border-color: #5dbdac; }
+
+/* Secondary copy remains visible on every dark surface. */
+.brand-copy small, #headerDate, .main-nav, .eyebrow, .hero-description,
+.hero-proof small, .field-kicker, .hero-footnote, .showroom-topline,
+.showroom-caption > span:last-child, .scene-pill, .scroll-cue, .trust-strip small,
+.section-heading > p, .route-section-head > p, .fleet-card p, .fleet-card-foot,
+.fleet-note p, .route-card-tag, .route-card-meta, .route-afterword, .progress-step,
+.progress-step b, .trip-code small, .trip-meta-item small, .trip-meta-item strong,
+.ride-card > p, .ride-card-meta, .ride-price small, .text-button, .interior-topline,
+.interior-view-label, .deck-tab, .seat-map-legend, .seat-aisle, .driver-end,
+.interior-note, .interior-note small, .summary-card-top, .checkout-summary-top,
+.summary-live, .seat-info-sub, .selected-seat-title, .selected-seat-title span,
+.selected-seat-list .empty-seats, .seat-price-row, .secure-note, .form-section-title p,
+.input-label, .addon-copy small, .addon-option > b small, .payment-choice small,
+.checkout-trip-sub, .fare-line, .terms-note, .checkout-assurance > span:last-child,
+.ticket-intro p, .confirmation-banner small, .ticket-reminder,
+.story-band > div:nth-child(2) > span, .footer-brand-col > p, .footer-location,
+.footer-label, .support-hours, .footer-maker-col > p, .footer-maker-col > p + p,
+.footer-bottom, .lookup-form > p { color: var(--muted); }
+.brand-copy strong, .header-route, .hero-proof strong, .showroom-caption,
+.trust-strip strong, .section-heading h2, .route-section h2, .ticket-intro h2,
+.fleet-card h3, .fleet-note strong, .route-cities, .progress-step.active,
+.trip-code strong, .ride-price strong, .form-section-title h3, .addon-copy strong,
+.payment-choice strong, .checkout-trip-title strong, .fare-line strong, .fare-total,
+.fare-total strong, .checkout-assurance strong, .confirmation-banner strong,
+.story-band p, .footer-maker-col > strong, .lookup-form h2 { color: var(--ink); }
+.scene-badge strong, .scene-fare strong { color: var(--ink); }
+.scene-badge small, .scene-fare small, .scene-fare span, .drag-hint { color: var(--muted); }
+.scene-pill.active, .fleet-card-type, .fleet-card h3 span, .ride-card-top,
+.ride-card-meta i, .checkout-trip-title span { color: var(--mint); }
+.fleet-card-foot span:last-child, .route-card-meta strong, .ride-rating, .addon-option > b { color: var(--amber); }
+.button-primary, .date-chip.active, .deck-tab.active { color: #09251f; }
+.date-chip.active strong { color: #09251f; }
+.payment-choice:focus-within, .addon-option:focus-within { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+/* Increase the reading size of labels and booking information on all screens. */
+.main-nav, .hero-description, .search-field select, .search-field input, .button { font-size: 14px; }
+.eyebrow, .field-kicker, .showroom-topline, .scene-badge small, .scene-fare small,
+.scene-fare span, .drag-hint, .scene-pill, .showroom-caption > span:last-child,
+.hero-proof small, .hero-footnote, .trust-strip small, .fleet-card-type, .fleet-card-foot,
+.fleet-note p, .fleet-note a, .route-card-tag, .route-card-meta, .progress-step,
+.date-chip span, .trip-code small, .trip-meta-item small, .ride-card-top, .ride-card-meta,
+.ride-price small, .ride-choose, .interior-topline, .interior-view-label, .deck-tab,
+.seat-map-legend, .seat-button, .driver-end, .interior-note, .interior-note small,
+.summary-card-top, .checkout-summary-top, .summary-live, .seat-info-sub, .selected-seat-title,
+.selected-seat-title span, .selected-seat-list .empty-seats, .selected-seat-chip, .seat-price-row,
+.secure-note, .form-section-title p, .input-label, .addon-copy small, .addon-option > b,
+.addon-option > b small, .payment-choice small, .demo-payment-note p, .checkout-trip-title span,
+.checkout-trip-sub, .fare-line, .terms-note, .checkout-assurance, .confirmation-banner small,
+.confirmed-badge, .ticket-reminder, .story-band > div:nth-child(2) > span, .footer-location,
+.footer-label, .support-hours, .maker-links a, .footer-bottom { font-size: 12px; }
+.hero-proof strong, .trust-strip strong, .section-heading > p, .route-section-head > p,
+.fleet-card p, .ride-card > p, .trip-meta-item strong, .form-section-title h3,
+.addon-copy strong, .payment-choice strong, .checkout-trip-title strong, .footer-nav-col > a,
+.footer-maker-col > p, .lookup-form > p, .text-button { font-size: 14px; }
+.input-label input, .input-label select { font-size: 16px; }
+.payment-choice { grid-template-columns: 20px 1fr; grid-template-rows: auto auto; min-height: 60px; }
+.ticket-card { background: #f5f2e8; color: #172b32; }
+.ticket-stub { background: #e8e4d8; }
+.ticket-fact small, .ticket-passenger-copy small, .ticket-city small, .ticket-pnr-label, .ticket-stub small { color: #40534c; font-size: 11px; }
+.ticket-fact strong, .ticket-passenger-copy strong, .ticket-city span { color: #243d36; font-size: 13px; }
+.ticket-stub::before, .ticket-stub::after { background: #101e2e; }
+@media (max-width: 540px) {
+  .main-nav { font-size: 12px; }
+  .search-field select, .search-field input { font-size: 13px; }
+  .scene-pill { font-size: 11px; }
+  .scene-badge small, .scene-fare small, .scene-fare span, .drag-hint,
+  .showroom-caption > span:last-child, .trust-strip small, .fleet-card-type,
+  .fleet-card-foot, .route-card-tag, .route-card-meta, .progress-step,
+  .ride-card-top, .payment-choice small, .footer-bottom { font-size: 11px; }
+  .payment-options { grid-template-columns: 1fr; }
+  .ticket-card { grid-template-columns: minmax(0,1fr); }
+  .ticket-stub { border-left: 0; border-top: 1px dashed #87978e; }
+  .ticket-stub::before, .ticket-stub::after { display: none; }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 15mm; }
   body { color: #182622; background: #fff; }
@@ -536,4 +776,3 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .ticket-card { display: grid; width: 100%; max-width: none; margin: 0; border-color: #888; box-shadow: none; }
   .ticket-stub::before, .ticket-stub::after { background: #fff; }
 }
-
