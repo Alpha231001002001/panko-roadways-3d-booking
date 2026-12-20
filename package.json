@@ -1,0 +1,12 @@
+{
+  "name": "panko-roadways-3d-booking",
+  "version": "1.0.0",
+  "description": "A full-stack responsive coach booking experience by Dipanko Misra.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

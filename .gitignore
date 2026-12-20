@@ -1,0 +1,9 @@
+node_modules/
+data/bookings.json
+.env
+*.log
+.DS_Store
+Thumbs.db
+bus-3d-ticket-booking-website-showcase-main.zip
+premium-website-workflow (2).pdf
+

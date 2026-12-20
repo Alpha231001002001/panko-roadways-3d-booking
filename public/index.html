@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06151c">
+  <meta name="author" content="Dipanko Misra">
+  <meta name="description" content="Choose your coach, find your seat, and book a more considered journey with Panko Roadways.">
+  <title>Panko Roadways — a better way between here and there</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Panko Roadways home">
+      <span class="brand-mark" aria-hidden="true">PR<span>.</span></span>
+      <span class="brand-copy"><strong>Panko</strong><small>ROADWAYS</small></span>
+    </a>
+    <div class="header-route" aria-live="polite">
+      <span class="route-live-dot"></span>
+      <span id="headerRoute">Bengaluru <i>to</i> Goa</span>
+      <span class="header-route-divider"></span>
+      <span id="headerDate">Choose a travel date</span>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#fleet">The fleet</a>
+      <a href="#routes">Routes</a>
+      <a class="nav-my-trip" href="#tripSection" id="navMyTrip">My booking <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT GOOD MORNING STARTS HERE</div>
+        <h1>The night<br>is <em>yours.</em></h1>
+        <p class="hero-description">Trade the long drive for a little more room to breathe. Find a coach that feels right, settle into your seat, and wake up somewhere new.</p>
+        <div class="hero-proof">
+          <div class="proof-avatars" aria-hidden="true"><span>DR</span><span>5</span><span>✳</span><span>+</span></div>
+          <div><strong>Five coach styles, one easy booking</strong><small>Choose the comfort that fits your trip</small></div>
+        </div>
+        <form class="search-card" id="tripSearch">
+          <div class="search-fields">
+            <label class="search-field route-select-field">
+              <span class="field-kicker">GOING FROM / TO</span>
+              <select id="routeSelect" aria-label="Choose a route"></select>
+            </label>
+            <span class="search-divider" aria-hidden="true"></span>
+            <label class="search-field date-field">
+              <span class="field-kicker">TRAVEL DATE</span>
+              <input id="dateSelect" type="date" aria-label="Choose your travel date" required>
+            </label>
+          </div>
+          <button class="button button-primary search-button" type="submit">Find my coach <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="hero-footnote"><span class="sparkle-mark">✳</span> Flexible booking · Support that travels with you</div>
+      </div>
+
+      <div class="showroom-wrap" aria-label="Interactive coach showroom">
+        <div class="showroom-topline"><span><span class="live-indicator"></span> THE PANKO NIGHT SERVICE</span><span id="sceneCount">01 / 05</span></div>
+        <div class="showroom-scene" id="showroomScene">
+          <div class="scene-orbit orbit-one"></div>
+          <div class="scene-orbit orbit-two"></div>
+          <div class="scene-horizon"></div>
+          <div class="scene-city city-back" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="scene-road" aria-hidden="true"><div class="road-markings"></div></div>
+          <canvas id="busScene" aria-label="Three dimensional illustration of the selected travel coach. Drag to turn the view."></canvas>
+          <div class="scene-glow"></div>
+          <div class="scene-badge"><span class="badge-star">✳</span><span><strong id="sceneCoachName">Moonliner</strong><small id="sceneCoachType">Panorama sleeper</small></span></div>
+          <div class="scene-fare"><small>TRIPS FROM</small><strong id="sceneFare">₹ 976</strong><span>per passenger</span></div>
+          <button type="button" class="scene-arrow scene-prev" id="coachPrev" aria-label="Previous coach">←</button>
+          <button type="button" class="scene-arrow scene-next" id="coachNext" aria-label="Next coach">→</button>
+          <div class="drag-hint"><span class="drag-hint-icon">↔</span> Drag to explore</div>
+          <div class="scene-reflection"></div>
+        </div>
+        <div class="showroom-caption"><span id="sceneTagline">Wide windows. Quiet miles.</span><span><span class="caption-tick"></span> Parked for your next trip</span></div>
+        <div class="scene-controls" id="sceneCoachPills" aria-label="Choose a coach"></div>
+      </div>
+      <a class="scroll-cue" href="#fleet"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="trust-strip" aria-label="Booking benefits">
+      <div><span class="trust-icon">◌</span><span><strong>Real-time seat choice</strong><small>See the seat before you book it</small></span></div>
+      <div><span class="trust-icon">⌁</span><span><strong>Carefully selected coaches</strong><small>Little details make long miles</small></span></div>
+      <div><span class="trust-icon">✳</span><span><strong>Help from a real person</strong><small>Here when your plans shift</small></span></div>
+      <div><span class="trust-icon">◷</span><span><strong>Tickets in your pocket</strong><small>Instant confirmation, no printing</small></span></div>
+    </section>
+
+    <section class="section fleet-section" id="fleet">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> MORE THAN A WAY THERE</div><h2>Meet your <em>kind</em><br>of comfortable.</h2></div>
+        <p>Five ways to make the miles your own. Every coach has its own personality, thoughtful details, and a seat waiting for you.</p>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+      <div class="fleet-note"><span>✳</span><p>Different journeys call for different comforts. <strong>Take a look around before you choose.</strong></p><a href="#top">Explore the showroom <span>↑</span></a></div>
+    </section>
+
+    <section class="route-section" id="routes">
+      <div class="route-section-head">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> GO A LITTLE FURTHER</div><h2>Good places.<br><em>Better arrivals.</em></h2></div>
+        <p>Pick a route, choose your date, and let the rest of the evening take care of itself.</p>
+      </div>
+      <div class="route-cards" id="routeCards"></div>
+      <div class="route-afterword"><span class="route-afterword-line"></span><span>Sample routes and indicative fares for this prototype.</span><span class="route-afterword-line"></span></div>
+    </section>
+
+    <section class="booking-section section is-hidden" id="tripSection" aria-labelledby="tripTitle">
+      <div class="booking-progress" aria-label="Booking progress"><span class="progress-step active"><b>01</b> Trip</span><i></i><span class="progress-step"><b>02</b> Seat</span><i></i><span class="progress-step"><b>03</b> Details</span><i></i><span class="progress-step"><b>04</b> Ticket</span></div>
+      <div class="section-heading booking-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> A NICE WAY TO GET THERE</div><h2 id="tripTitle">Choose your <em>ride.</em></h2></div>
+        <div class="trip-date-rail"><span class="field-kicker">PICK YOUR DATE</span><div class="date-choices" id="dateChoices"></div></div>
+      </div>
+      <div class="trip-summary" id="tripSummary"></div>
+      <div class="ride-options" id="rideOptions"></div>
+    </section>
+
+    <section class="section seats-section is-hidden" id="seatSection" aria-labelledby="seatTitle">
+      <div class="booking-progress" aria-label="Booking progress"><span class="progress-step complete"><b>01</b> Trip</span><i class="active"></i><span class="progress-step active"><b>02</b> Seat</span><i></i><span class="progress-step"><b>03</b> Details</span><i></i><span class="progress-step"><b>04</b> Ticket</span></div>
+      <div class="section-heading seat-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SETTLE IN JUST RIGHT</div><h2 id="seatTitle">Find your <em>place.</em></h2></div><button class="text-button" type="button" id="backToRides">← Change coach</button></div>
+      <div class="seat-layout">
+        <div class="coach-interior-card">
+          <div class="interior-topline"><span id="interiorCoach">MOONLINER · PANORAMA SLEEPER</span><span class="interior-view-label"><span class="view-dot"></span> SEAT MAP</span></div>
+          <div class="deck-switch is-hidden" id="deckSwitch" role="tablist" aria-label="Choose coach deck"></div>
+          <div class="seat-map-frame">
+            <div class="seat-map-legend"><span><i class="legend-free"></i> Available</span><span><i class="legend-booked"></i> Taken</span><span><i class="legend-selected"></i> Yours</span></div>
+            <div class="seat-map" id="seatMap" aria-label="Coach seat map"></div>
+            <div class="driver-end"><span></span> FRONT OF COACH</div>
+          </div>
+          <div class="interior-note"><span class="note-star">✳</span><span>Tap any available berth to see its details.<small>Window places are marked with a small dot.</small></span></div>
+        </div>
+        <aside class="seat-summary-card">
+          <div class="summary-card-top"><span>YOUR TRIP</span><span class="summary-live"><i></i> LIVE AVAILABILITY</span></div>
+          <div id="seatTripInfo" class="seat-trip-info"></div>
+          <div class="selected-seat-block"><div class="selected-seat-title"><strong>Your places</strong><span id="selectedCount">0 / 6</span></div><div class="selected-seat-list" id="selectedSeatList"><p class="empty-seats">No seats selected yet.</p></div></div>
+          <div class="seat-price-row"><span>From <strong id="seatBaseFare">₹ 0</strong> / seat</span><span id="seatAvailability">— places free</span></div>
+          <button type="button" class="button button-primary full-width" id="continueToCheckout" disabled>Continue to details <span>→</span></button>
+          <p class="secure-note"><span>⌑</span> Secure booking · no payment taken yet</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section checkout-section is-hidden" id="checkoutSection" aria-labelledby="checkoutTitle">
+      <div class="booking-progress" aria-label="Booking progress"><span class="progress-step complete"><b>01</b> Trip</span><i class="active"></i><span class="progress-step complete"><b>02</b> Seat</span><i class="active"></i><span class="progress-step active"><b>03</b> Details</span><i></i><span class="progress-step"><b>04</b> Ticket</span></div>
+      <div class="section-heading seat-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> A FEW LAST DETAILS</div><h2 id="checkoutTitle">Make it <em>yours.</em></h2></div><button class="text-button" type="button" id="backToSeats">← Back to seats</button></div>
+      <div class="checkout-layout">
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-section-title"><span>01</span><div><h3>Who's travelling?</h3><p>Add the passenger name for each selected place.</p></div></div>
+          <div class="passenger-fields" id="passengerFields"></div>
+          <div class="form-section-title"><span>02</span><div><h3>Where can we reach you?</h3><p>Your e-ticket will arrive here in a moment.</p></div></div>
+          <div class="contact-fields"><label class="input-label">Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label><label class="input-label">Mobile number<input name="phone" type="tel" inputmode="tel" placeholder="+91 00000 00000" autocomplete="tel" required></label></div>
+          <div class="form-section-title"><span>03</span><div><h3>Choose your stops</h3><p>You'll see the exact pickup details on your ticket.</p></div></div>
+          <div class="stop-fields"><label class="input-label">Boarding point<select name="boarding" id="boardingSelect" required></select></label><label class="input-label">Drop point<select name="dropping" id="droppingSelect" required></select></label></div>
+          <div class="form-section-title"><span>04</span><div><h3>A little extra peace of mind</h3><p>Choose the additions that suit your journey.</p></div></div>
+          <div class="addon-list">
+            <label class="addon-option"><input type="checkbox" name="insurance" checked><span class="custom-check"></span><span class="addon-copy"><strong>Travel cover</strong><small>Unexpected delays, with a little reassurance.</small></span><b>₹29 <small>/ passenger</small></b></label>
+            <label class="addon-option"><input type="checkbox" name="cancellation"><span class="custom-check"></span><span class="addon-copy"><strong>Flexible cancellation</strong><small>Change your plans up to 6 hours before departure.</small></span><b>₹99 <small>/ booking</small></b></label>
+            <label class="addon-option"><input type="checkbox" name="meal"><span class="custom-check"></span><span class="addon-copy"><strong>Warm dinner box</strong><small>Freshly packed for the road ahead.</small></span><b>₹149 <small>/ passenger</small></b></label>
+          </div>
+          <div class="form-section-title"><span>05</span><div><h3>How would you like to pay?</h3><p>This demonstration confirms a booking without charging you.</p></div></div>
+          <div class="payment-options" role="radiogroup" aria-label="Demo payment method">
+            <label class="payment-choice selected"><input type="radio" name="paymentMethod" value="upi" checked><span class="payment-glyph">⌁</span><strong>UPI</strong><small>Instant</small></label>
+            <label class="payment-choice"><input type="radio" name="paymentMethod" value="card"><span class="payment-glyph">▤</span><strong>Card</strong><small>Credit or debit</small></label>
+            <label class="payment-choice"><input type="radio" name="paymentMethod" value="netbanking"><span class="payment-glyph">⌂</span><strong>Net banking</strong><small>All major banks</small></label>
+          </div>
+          <div class="demo-payment-note"><span>ⓘ</span><p><strong>Demo checkout:</strong> no real payment is taken and no payment credentials are stored.</p></div>
+        </form>
+        <aside class="checkout-summary">
+          <div class="checkout-summary-top"><span>YOUR FARE, CLEAR AS DAY</span><span class="summary-spark">✳</span></div>
+          <div id="checkoutTripInfo" class="checkout-trip-info"></div>
+          <div class="fare-lines" id="fareLines"></div>
+          <div class="fare-total"><span>Total to pay</span><strong id="fareTotal">₹ 0</strong></div>
+          <button class="button button-primary full-width" type="submit" form="checkoutForm" id="payButton">Confirm my trip <span>→</span></button>
+          <p class="terms-note">By confirming, you agree to the Panko Roadways demo booking terms. Your booking details stay on this local prototype.</p>
+          <div class="checkout-assurance"><span>◉</span><span><strong>Need a hand?</strong><br>Call <a href="tel:+918240753063">+91 82407 53063</a></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section ticket-section is-hidden" id="ticketSection" aria-labelledby="ticketHeading">
+      <div class="booking-progress" aria-label="Booking progress"><span class="progress-step complete"><b>01</b> Trip</span><i class="active"></i><span class="progress-step complete"><b>02</b> Seat</span><i class="active"></i><span class="progress-step complete"><b>03</b> Details</span><i class="active"></i><span class="progress-step active"><b>04</b> Ticket</span></div>
+      <div class="ticket-intro"><div class="eyebrow"><span class="eyebrow-line"></span> ALL ABOARD, SOON</div><h2 id="ticketHeading">It's all <em>sorted.</em></h2><p>Your seat is waiting. Here's everything you need for the journey.</p></div>
+      <div class="confirmation-banner"><span class="confirmation-check">✓</span><span><strong>Booking confirmed</strong><small id="confirmationSubline">Your e-ticket is ready.</small></span><span class="confirmed-badge"><i></i> CONFIRMED</span></div>
+      <article class="ticket-card" id="ticketCard" aria-label="Electronic bus ticket"></article>
+      <div class="ticket-actions"><button type="button" class="button button-primary" id="printTicket">Download / print ticket <span>↓</span></button><button type="button" class="button button-secondary" id="addCalendar">Add to calendar <span>＋</span></button><button type="button" class="text-button" id="bookAnother">Book another trip ↗</button></div>
+      <p class="ticket-reminder"><span>✳</span> Be at your boarding point 15 minutes before departure. Keep your PNR handy.</p>
+    </section>
+
+    <section class="story-band">
+      <div class="story-quote-mark">“</div><div><p>Somewhere between <em>leaving</em> and arriving, the journey becomes the best part.</p><span>THAT'S THE PANKO WAY</span></div><div class="story-sun" aria-hidden="true"><i></i></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-main">
+      <div class="footer-brand-col"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">PR<span>.</span></span><span class="brand-copy"><strong>Panko</strong><small>ROADWAYS</small></span></a><p>A little more room for the road.<br>Thoughtful journeys, made with care.</p><span class="footer-location"><span>✳</span> Made for the miles ahead · India</span></div>
+      <div class="footer-nav-col"><span class="footer-label">TAKE A LOOK</span><a href="#fleet">Our coaches</a><a href="#routes">Popular routes</a><a href="#top">Book a journey</a></div>
+      <div class="footer-nav-col"><span class="footer-label">HERE TO HELP</span><a href="tel:+918240753063">+91 82407 53063</a><a href="mailto:misradipanko@gmail.com">misradipanko@gmail.com</a><span class="support-hours">Support for your next trip</span></div>
+      <div class="footer-maker-col"><span class="footer-label">ABOUT THE CREATOR</span><strong>Dipanko Misra</strong><p>I'm a creative developer who enjoys bringing visual design and practical web development together.</p><p>For Panko Roadways, I shaped the experience from concept to code: the responsive brand and interface, interactive coach showroom, seat selection, Node.js booking API, fare calculation, and e-ticket flow. Checkout is a demonstration and does not process real payments.</p><div class="maker-links"><a href="https://www.linkedin.com/in/dipanko-misra-a06257354" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Alpha231001002001" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://alpha231001002001.github.io/JS-Projects/dipanko-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="copyrightYear"></span> Panko Roadways. Built by Dipanko Misra.</span><span>Designed for a more considered journey.</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+  <dialog class="lookup-dialog" id="lookupDialog" aria-labelledby="lookupTitle">
+    <form class="lookup-form" id="lookupForm">
+      <button class="lookup-close" type="button" id="closeLookup" aria-label="Close booking lookup">×</button>
+      <span class="lookup-mark">PR.</span>
+      <div class="eyebrow"><span class="eyebrow-line"></span> PICK UP WHERE YOU LEFT OFF</div>
+      <h2 id="lookupTitle">Find your <em>booking.</em></h2>
+      <p>Enter the 10-character PNR from your e-ticket to bring your journey back.</p>
+      <label class="input-label">Booking reference<input name="pnr" type="text" minlength="10" maxlength="10" pattern="[A-Za-z0-9]{10}" placeholder="e.g. 7HD4KM9A2Q" autocomplete="off" required></label>
+      <button type="submit" class="button button-primary full-width">Find my ticket <span>→</span></button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
